@@ -1,0 +1,14 @@
+/* eslint-disable prettier/prettier */
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { PartidosController } from './partidos.controller';
+import { PartidosService } from './partidos.service';
+import { Partido } from '../entities/partido.entity';
+import { Pronostico } from '../entities/pronostico.entity';
+
+@Module({
+  imports: [TypeOrmModule.forFeature([Partido, Pronostico])],
+  controllers: [PartidosController],
+  providers: [PartidosService],
+})
+export class PartidosModule {}
